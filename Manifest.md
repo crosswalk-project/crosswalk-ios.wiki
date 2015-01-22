@@ -2,5 +2,64 @@
 
 The manifest file (e.g. manifest.plist) is located in your project source and used to specify meta data for your application (title, icon, etc.) as well as how it should behave and present itself.
 
-For convenience, Crosswalk for iOS project uses plist format based on the [W3C Manifest for Web Application](http://w3c.github.io/manifest/). Crosswalk also extends the W3C manifest spec with additional fields prefixed with `xwalk_` keyword.
+For convenience, Crosswalk for iOS uses plist format as its manifest format, and based on the [W3C Manifest for Web Application](http://w3c.github.io/manifest/). Crosswalk for iOS also extends the W3C manifest spec with additional fields prefixed with `xwalk_` keyword.
 
+Here're the currently supported member fields:
+
+| Field Name | Type | Content |
+| ------------- |:-------------:| -----:|
+| start_url | String | _Defines the start url of the web application_ |
+| xwalk_extensions | Array | _Information of the packaged Crosswalk Extensions_ |
+| cordova_plugins | Array | _Information of the packaged Cordova plugins_ |
+
+--
+
+### xwalk_extensions
+The type of the items in `xwalk_extension` should be **String**, which defines as follows:
+
+| Type | Content | Example |
+| ------------- |:-------------:|:-----:|
+| String | _The packaged extension namespace_ | `"xwalk.experimental.presentation"` |
+
+### cordova_plugins
+As Cordova plugin support is based on the Cordova Extension, we need to add *"xwalk.cordova"* in `xwalk_extension` section to enable it.
+
+The type of the items in `cordova_plugins` should be **Dictionary**. Every item should has the definitions as follows:
+
+| Key | Value Type | Content | Example |
+| ------------- | ------------- |:-------------:|:-----:|
+| class | String | _The native entry class type of the Cordova plugin_ | `"CDVFile"` |
+| name | String | _The namespace of the Cordova plugin in javascript_ | `"File"` |
+
+
+## Example
+
+```plist
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>xwalk_extensions</key>
+	<array>
+		<string>xwalk.cordova</string>
+	</array>
+	<key>start_url</key>
+	<string>index.html</string>
+	<key>cordova_plugins</key>
+	<array>
+		<dict>
+			<key>class</key>
+			<string>CDVSplashScreen</string>
+			<key>name</key>
+			<string>SplashScreen</string>
+		</dict>
+		<dict>
+			<key>class</key>
+			<string>CDVFile</string>
+			<key>name</key>
+			<string>File</string>
+		</dict>
+	</array>
+</dict>
+</plist>
+```
