@@ -25,4 +25,4 @@ Here you will find developer notes and information related to the crosswalk-ios 
 * Infrastructure Design
 
 ## Misc.
-* Privacy Policy
+* [[Privacy Policy|Privacy Policy]]
