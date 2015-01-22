@@ -3,6 +3,7 @@ The embedding mode enables the application developers to embed the Crosswalk run
 ## Creating an application with embedding mode
 
 ## Embedding API
+The concept of Crosswalk iOS embedding API design is to bring the least intrusion to the application developers, they can use the Crosswalk embedding framework just as using the WKWebView itself. So we extends the WKWebView a little bit and the interface we introduced are as follows:
 
 ### WKWebView
 ```swift
