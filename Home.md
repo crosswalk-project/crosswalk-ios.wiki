@@ -5,23 +5,23 @@ Welcome to the Crosswalk for iOS developer wiki.
 Here you will find developer notes and information related to the crosswalk-ios project. The information on this portion of the website is subject to change.
 
 ## For Web Application Developers
-Getting Started With Crosswalk for iOS
-Embedding Mode & Native APIs
-Extensions
-Cordova Plugin Support
+* Getting Started With Crosswalk for iOS
+* Embedding Mode & Native APIs
+* Extensions
+* Cordova Plugin Support
 
 ## For Developers
-Building Crosswalk for iOS
-Remote Debugging Tips
-Sample
-Cordova Demos
+* Building Crosswalk for iOS
+* Remote Debugging Tips
+* Sample
+* Cordova Demos
 
 ## For QA
-Unit Test
-Automating Test
+* Unit Test
+* Automating Test
 
 ## Infrastructure of Crosswalk for iOS
-Infrastructure Design
+* Infrastructure Design
 
 ## Misc.
-Privacy Policy
+* Privacy Policy
