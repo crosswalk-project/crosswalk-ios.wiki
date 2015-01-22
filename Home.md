@@ -9,6 +9,7 @@ Here you will find developer notes and information related to the crosswalk-ios 
 * Embedding Mode & Native APIs
 * Extensions
 * Cordova Plugin Support
+* Manifest
 
 ## For Developers
 * Building Crosswalk for iOS
