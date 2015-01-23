@@ -2,7 +2,7 @@
 
 The manifest file (e.g. manifest.plist) is located in your project source and used to specify meta data for your application (title, icon, etc.) as well as how it should behave and present itself.
 
-For convenience, Crosswalk for iOS uses plist format as its manifest format, and based on the [W3C Manifest for Web Application](http://w3c.github.io/manifest/). Crosswalk for iOS also extends the W3C manifest spec with additional fields prefixed with `xwalk_` keyword.
+Crosswalk for iOS uses json format as its manifest format, and based on the [W3C Manifest for Web Application](http://w3c.github.io/manifest/). Crosswalk for iOS also extends the W3C manifest spec with additional fields prefixed with `xwalk_` keyword.
 
 Here're the currently supported member fields:
 
@@ -34,32 +34,22 @@ The type of the items in `cordova_plugins` should be **Dictionary**. Every item 
 
 ## Example
 
-```plist
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-	<key>xwalk_extensions</key>
-	<array>
-		<string>xwalk.cordova</string>
-	</array>
-	<key>start_url</key>
-	<string>index.html</string>
-	<key>cordova_plugins</key>
-	<array>
-		<dict>
-			<key>class</key>
-			<string>CDVSplashScreen</string>
-			<key>name</key>
-			<string>SplashScreen</string>
-		</dict>
-		<dict>
-			<key>class</key>
-			<string>CDVFile</string>
-			<key>name</key>
-			<string>File</string>
-		</dict>
-	</array>
-</dict>
-</plist>
+```json
+{
+    "start_url": "index.html",
+    "xwalk_extensions": [
+        "xwalk.cordova",
+        "xwalk.experimental.presentation"
+    ],
+    "cordova_plugins": [
+        {
+            "class": "CDVFile",
+            "name": "File"
+        },
+        {
+            "class": "CDVDevice",
+            "name": "Device"
+        }
+    ]
+}
 ```
