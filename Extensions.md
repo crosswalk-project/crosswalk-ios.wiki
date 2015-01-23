@@ -15,6 +15,8 @@ In this section we are trying to show you the way to implement an extension.
 
 ### XWalkExtension
 
+### XWalkDelegate
+
 ### XWalkChannel
 
 ### XWalkReflection
