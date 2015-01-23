@@ -11,6 +11,14 @@ The Extension is a way to extend the ability of the Crosswalk runtime. By creati
 ## How to write an extension
 In this section we are trying to show you the way to implement an extension.
 
+### Subclass XWalkExtension
+
+### Javascript codes auto generation
+* methodPrefix = "jsfunc_"
+* getterPrefix = "jsprop_"
+* setterPrefix = "setJsprop_"
+* ctorPrefix = "initFromJavaScript:"
+
 ## Extension API
 
 ### XWalkExtension
