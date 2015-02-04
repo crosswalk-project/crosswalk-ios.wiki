@@ -31,7 +31,7 @@ We are going to support all the Cordova Plugin API in the comming future, the st
 * [org.apache.cordova.vibration](https://github.com/apache/cordova-plugin-vibration)
 * [org.apache.cordova.statusbar](https://github.com/apache/cordova-plugin-statusbar)
 
-It is warmly welcomed that you can contribute together with us to enable more Cordova Plugins available for Crosswalk.
+It is warmly welcomed that you can contribute together with us to enable more Cordova Plugins for Crosswalk.
 
 ## Quickstart
 
