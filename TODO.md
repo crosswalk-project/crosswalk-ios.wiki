@@ -10,6 +10,7 @@
 * In long term, we should implement all official Cordova plugins in a Crosswalk extension. And consequently, ramp down utilization of Cordova extension.
 
 ## XWalkView
+* Unit test
 * JSObject type on native to reference JavaScript objects which can't be passed by value.
 * Replace swift-json with our implementation which can handle JSObject.
 * Support synchronized fetching/calling JavaScript properties/functions through JSObject.
@@ -20,12 +21,6 @@
 * Generate IPA package from AppShell and extensions in binary form. Eliminate compilation process.
 * IPA package can be generated on Linux or Windows machine if possible.
 * Packaging service in cloud.
-
-## HexGL demo
-* Rebase the HexGL demo. Remove the CocoaHttpServer.
-* Support AirPlay through presentation API.
-* Support joystick if possible.
-* Debut on Apple AppStore if possible.
 
 ## Extensions
 * WebRTC API. (Requirement from community)
