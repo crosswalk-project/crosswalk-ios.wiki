@@ -23,21 +23,75 @@ In this section we are trying to show you the way to implement an extension. Her
 | key | String | _The exposed namespace in JavaScript runtime_ | `"xwalk.sample.echo"` |
 | value | String | _The native class name_ | `"EchoExtension"` |
 
-
 ### Write the extension
 1. Create a subclass which derives from `XWalkExtension` with the name you defined in the **Info.plist**. Your subclass can be implemented with either Objective-C or Swift, and Swift is more recommended.
 2. Write your own logic in this class.
-The most 
 
-#### JavaScript to Native Mapping
-* methodPrefix = "jsfunc_"
-* getterPrefix = "jsprop_"
-* setterPrefix = "setJsprop_"
-* ctorPrefix = "initFromJavaScript:"
+Crosswalk for iOS provided a most convenient way to generate mappings between native and JavaScript, which means you don't need to write both native and JavaScript logic, then via low level postMessage way with JSON marshalling/unmarshalling support to communicate in between. With the mapping you only need to define the native properties and functions with the prefix that Crosswalk for iOS required, then the JavaScript implementation is automatically generated and inject into the JavaScript world, you can use it directly.
 
-#### Native to Javascript callback
-TODO
+#### Native to JavaScript Mapping
+##### Method Mapping
 
+  * Native Method Prefix: `jsfunc_`
+
+  * Native Definition: `func jsfunc_<functionName>(cid: UInt32, <params...>) {}`
+
+  * JavaScript Mapping: `function <functionName>(<params...>) {}`
+
+  * Example:
+
+    | World | Definition |
+    | ----- | ---------- |
+    | Native | `func jsfunc_echo(cid: UInt32, message: String, callback: UInt32)` |
+    | JavaScript | `function echo(message, callback)` |
+
+  * Invoke from JavaScript:
+    `echo.echo("Echo from native:", function(msg) {...})`
+
+##### Property Manpping
+###### Getter Mapping
+
+  * Native Method Prefix: `jsprop_`
+
+  * Native Definition: `dynamic var jsprop_<propertyName>: <Type>`
+
+  * JavaScript Mapping: `<propertyName>`
+
+  * Example:
+
+    | World | Definition |
+    | ----- | ---------- |
+    | Native | `dynamic var jsprop_prefix: String = ""` |
+    | JavaScript | `prefix` |
+
+  * Invoke from JavaScript:
+    `var prefix = echo.prefix`
+
+###### Setter Mapping
+
+  * Native Method Prefix: `setJsprop_`
+
+  * Native Definition: `dynamic var setJsonprop_<propertyName>: <Type>`
+
+  * JavaScript Mapping: `<propertyName>`
+
+  * Example:
+
+    | World | Definition |
+    | ----- | ---------- |
+    | Native | `dynamic var setJsprop_title: String = ""` |
+    | JavaScript | `title` |
+
+  * Invoke from JavaScript:
+    `echo.title = 'HelloWorld!'`
+
+##### Constructor Mapping
+  * Native Method Prefix: `none`
+
+  * Native Definition: `initFromJavaScript`
+
+  * JavaScript Mapping: `<Constructor>`
+  
 ### Load the extension
 #### From Native
 #### From JavaScript
