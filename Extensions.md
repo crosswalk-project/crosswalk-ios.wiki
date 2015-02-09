@@ -91,10 +91,6 @@ Crosswalk for iOS provided a most convenient way to generate mappings between na
   * Native Definition: `initFromJavaScript`
 
   * JavaScript Mapping: `<Constructor>`
-  
-### Load the extension
-#### From Native
-#### From JavaScript
 
 ### Test your extension
 1. Create the test app and workspace
