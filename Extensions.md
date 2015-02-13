@@ -49,7 +49,6 @@ Crosswalk for iOS provided a most convenient way to generate mappings between na
     `echo.echo("Echo from native:", function(msg) {...})`
 
 ##### Property Manpping
-###### Getter Mapping
 
   * Native Method Prefix: `jsprop_`
 
@@ -65,25 +64,8 @@ Crosswalk for iOS provided a most convenient way to generate mappings between na
     | JavaScript | `prefix` |
 
   * Invoke from JavaScript:
-    `var prefix = echo.prefix`
-
-###### Setter Mapping
-
-  * Native Method Prefix: `setJsprop_`
-
-  * Native Definition: `dynamic var setJsonprop_<propertyName>: <Type>`
-
-  * JavaScript Mapping: `<propertyName>`
-
-  * Example:
-
-    | World | Definition |
-    | ----- | ---------- |
-    | Native | `dynamic var setJsprop_title: String = ""` |
-    | JavaScript | `title` |
-
-  * Invoke from JavaScript:
-    `echo.title = 'HelloWorld!'`
+    `var prefix = echo.prefix;`
+    `echo.prefix = 'HelloWorld';`
 
 ##### Constructor Mapping
   * Native Method Prefix: `none`
