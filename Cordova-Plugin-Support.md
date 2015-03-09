@@ -45,8 +45,8 @@ In this section we'd like to show you a simple demo to build an applicaiton with
 5. Create the `www` directory to place your HTML5 resources, as well as an `index.html` as your entry page.
 
 ### Import Cordova Plugin
-1. Clone [org.apache.cordova.file](https://github.com/apache/cordova-plugin-file), import `CDVDevice.h` and `CDVDevice.m` into your `DeviceDemo` target.
-2. Create `plugins/org.apache.cordova.device` directory in `www`, and copy the whole `www` directory of `cordova-plugin-file` into it.
+1. Clone [org.apache.cordova.device](https://github.com/apache/cordova-plugin-device), import `CDVDevice.h` and `CDVDevice.m` into your `DeviceDemo` target.
+2. Create `plugins/org.apache.cordova.device` directory in `www`, and copy the whole `www` directory of `cordova-plugin-device` into it.
 3. Create `cordova_plugins.js` file inside `www`, with the contents as follows:
 
 ```javascript
@@ -74,7 +74,7 @@ Then add it into the `DeviceDemo` project.
   * `start_url` with String type and `index.html` as value.
   * `xwalk_extensions` with Array type, and add:
     * `xwalk.cordova` as an entry.
-  * `cordova_plugins` with Dictionary type, and add:
+  * `cordova_plugins` with Array type and add an item of Dictionary type within it. In the dictionary type add:
     * `class` for key and `CDVDevice` for value;
     * `name` for key and `Device` for value;
 
