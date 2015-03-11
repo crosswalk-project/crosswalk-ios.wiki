@@ -77,20 +77,70 @@ In this section we'd like to show you a simple demo application with `org.apache
 
 2. Build `Cordova` on `iOS Device` to test if the configuration works.
 
-### Preparation
-1. Clone the `crosswalk-ios` project.    
+### Setup DeviceDemo Project
 
-2. Create an application called `DeviceDemo` and save it as workspace (`File -> Save As Workspace...`).
-3. Import `XWalkView` and `Cordova` project into the workspace, link the `XWalkView.framework` and `Cordova.framework` and embed them into the app bundle.
-4. For quick demo, replace `ViewController.swift`, `AppDelegate.swift` and `Main.storyboard` with the corresponding files in `crosswalk-ios/AppShell/AppShell`, which has setup a WKWebView instance for you.
-5. Create the `www` directory to place your HTML5 resources, as well as an `index.html` as your entry page.
+#### Create DeviceDemo Project
+We need to create an application project to host the Cordova plugin and the web resources.
 
-### Import Cordova Plugin
-1. Clone [org.apache.cordova.device](https://github.com/apache/cordova-plugin-device), import `CDVDevice.h` and `CDVDevice.m` into your `DeviceDemo` target.
-2. Create `plugins/org.apache.cordova.device` directory in `www`, and copy the whole `www` directory of `cordova-plugin-device` into it.
-3. Create `cordova_plugins.js` file inside `www`, with the contents as follows:
+1. Create `DeviceDemo` Project in `DeviceDemoWorkspace`
+  >In `File` -> `New` -> `Project...`, create a single view application with Swift language, and put it in `cordova-device-demo` directory.
 
-```javascript
+  >For quick demo, you may replace the auto generated `ViewController.swift` and `AppDelegate.swift` codes in project with the corresponding source files in `crosswalk-ios/AppShell/AppShell`, which has setup a WKWebView instance and everything you need.
+  ```bash
+  cd DeviceDemo/DeviceDemo
+  cp ../../crosswalk-ios/AppShell/AppShell/*.swift .
+  cd -;
+  ```
+
+2. Embed `XWalkView.framework` and `Cordova.framework` into the `DeviceDemo`
+
+  To enable the extended XWalkView and Cordova plugin support, we need to link the application with those two libraries and embed them into the application bundle.
+
+  >Drag `XWalkView.framework` and `Cordova.framework` into the `General` -> `Embedded Binaries` section in the Project Setting Panel of `DeviceDemo`, which will be added into the `Linked Frameworks and Libraries` automatically.
+
+3. Try to build the `DeviceDemo` application target, to see if it works fine.
+
+#### Import `org.apache.cordova.device` Plugin Resources
+
+Next step is to import both native and html5 resources from [org.apache.cordova.device](https://github.com/apache/cordova-plugin-device) into the project.
+
+1. Clone org.apache.cordova.device
+  ```bash
+  git clone git@github.com:apache/cordova-plugin-device.git
+  ```
+
+2. Add native part of the plugin source file in to the application
+
+  >Select `DeviceDemo` project, in `File` -> `Add Files to "DeviceDemo"...`,
+
+  >add `CDVDevice.h` and `CDVDevice.m` from `../cordova-plugin-device/src/ios` into the project.
+
+3. Add HTML5 part of resources into the application
+
+  ```bash
+  cd DeviceDemo; mkdir -p www/plugins/org.apache.cordova.device/www/
+  cd www; cp ../../cordova-plugin-device/www/device.js plugins/org.apache.cordova.device/www
+  vim plugins/org.apache.cordova.device/www/device.js
+  ```
+
+  As the `device.js` only provides the content of implementation of the `device` object, we need to wrap it into a cordova module before importing it into the web app's context. (We will provide a script to make this step automatic.)
+  ```javascript
+  cordova.define("org.apache.cordova.device.device", function(require, exports, module) {
+    // The original content of device.js goes here.
+    ...
+  });
+  ```
+
+4. Create the configuration needed by Cordova Extension
+  We also need to add a configuration file to tell Cordova Extension how to load the Cordova Plugin. Here we simulated the way that Cordova project does, in order to provide the same behavior as the Cordova project. in `www` directory:
+
+  ```bash
+  touch cordova_plugins.js
+  vim cordova_plugins.js
+  ```
+
+  With the content:
+  ```javascript
 cordova.define('cordova/plugin_list', function(require, exports, module) {
 module.exports = [
     {
@@ -108,19 +158,101 @@ module.exports.metadata =
 }
 // BOTTOM OF METADATA
 });
-```
-Then add it into the `DeviceDemo` project.
+  ```
 
-4. Create a `manifest.plist` and add it to `DeviceDemo` target, then add:
+#### Create The Web Apps
+
+After importing the device plugin, we need to create the web application part to leverage the ability of the device plugin.
+
+1. Create `index.html` in `www` directory.
+
+  ```bash
+  touch index.html
+  vim index.html
+  ```
+
+  With the content:
+  ```html
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <style>
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 5px;
+        }
+    </style>
+    <title>Cordova device API plugin demo</title>
+</head>
+<body>
+    <p>This is the demo page for testing org.cordova.plugin.device.</p>
+    <table id='table' style='width:100%'>
+        <caption>Device Properties</caption>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Value</th>
+            </tr>
+        </thead>
+    </table>
+    <script>
+        document.addEventListener("deviceready", onDeviceReady, false);
+        function onDeviceReady() {
+            var table = document.getElementById('table');
+            for (var propName in device) {;
+                if (typeof(device[propName]) == 'function') {
+                    continue;
+                }
+                var row = document.createElement('tr');
+                var name = document.createElement('td');
+                var value = document.createElement('td');
+                name.innerHTML = propName;
+                value.innerHTML = device[propName];
+                row.appendChild(name);
+                row.appendChild(value);
+                table.appendChild(row);
+            }
+        }
+    </script>
+</body>
+</html>
+  ```
+
+  In this demo we will listen to the `deviceready` event and retrieve the system information from the `device` object, and then add them into a table. The `device` object is provided by `org.apache.cordova.device` plugin and the system information is gathered from native side.
+
+2. Embed the web resources into the project
+
+  We need to add the web resources(including plugin and app resources) into the project and package as a native iOS application.
+
+  >Select `DeviceDemo` project, in `File` -> `Add Files to "DeviceDemo"...`,
+
+  >Add `www` directory into the project, with `Create folder references` option selected.
+
+3. Create the `manifest.plist` for the project
+
+  The `manifest.plist` describes the extension info embedding with the application, as well as the Cordova Plugin info with it.
+
+  >Select `DeviceDemo` project, in `File` -> `New` -> `File`,
+
+  >Choose `iOS` -> `Resource` -> `Property List`, and enter the name: `manifest`.
+
+  Then add:
+
   * `start_url` with String type and `index.html` as value.
   * `xwalk_extensions` with Array type, and add:
     * `xwalk.cordova` as an entry.
   * `cordova_plugins` with Array type and add an item of Dictionary type within it. In the dictionary type add:
     * `class` for key and `CDVDevice` for value;
     * `name` for key and `Device` for value;
+  
+4. Build and run the `DeviceDemo` application target on `iOS Device` to see if it works fine.
 
-### Create Your Application
-1. Write your own web applications. You can access the `Device` object in your javascript context.
+  Now the demo should be ready to use. That's it.
 
 ## Demos
 
