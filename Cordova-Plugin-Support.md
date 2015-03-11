@@ -35,10 +35,51 @@ It is warmly welcomed that you can contribute together with us to enable more Co
 
 ## Quickstart
 
-In this section we'd like to show you a simple demo to build an applicaiton with Cordova Plugin support.
+In this section we'd like to show you a simple demo application with `org.apache.cordova.device` embedded to demonstrate the processes to create an application with Cordova Plugin support.
+
+### Setup Workspace
+
+#### Create Workspace
+1. Make a directory called `cordova-device-demo` as the working directory for the demo apps.
+  ```bash
+  mkdir cordova-device-demo
+  cd cordova-device-demo
+  ```
+
+2. Crate Workspace
+
+  Open Xcode, create an empty workspace named `DeviceDemoWorkspace` in this directory.
+
+  As we need to embed the libraries built by the sub-projects into the demo application, we have to setup the workspace's build location to be relative to the workspace.
+
+  >In `File` -> `Workspace Settings...`, click `Advanced...` in `Build` tab to open the `Build Location` settings. Select `Custom` -> `Relative to Workspace`, and leave the default value as it is.
+
+  >Now the Products directory path should be: `path/to/cordova-device-demo/Build/Products`.
+
+#### Initiate crosswalk-ios
+1. Clone & Initialisation
+
+  As Cordova support depend on the Cordova upstream repo which is imported as a submodule, we need to initiate it after clone. 
+  ```bash
+  git clone git@github.com:crosswalk-project/crosswalk-ios.git
+  cd crosswalk-ios; git submodule update --init --recursive; cd -;
+  ```
+
+#### Import Depending Projects
+1. Add `XWalkView` and `Cordova` project into the workspace
+  >In `File` -> `Add Files to "DeviceDemoWorkspace"...`, choose:
+
+  >`crosswalk-ios/XWalkView/XWalkView.xcodeproj`
+
+  >`crosswalk-ios/Cordova/Cordova.xcodeproj`
+
+  > to add those two projects into the workspace.
+
+2. Build `Cordova` on `iOS Device` to test if the configuration works.
 
 ### Preparation
-1. Clone the `crosswalk-ios` project.
+1. Clone the `crosswalk-ios` project.    
+
 2. Create an application called `DeviceDemo` and save it as workspace (`File -> Save As Workspace...`).
 3. Import `XWalkView` and `Cordova` project into the workspace, link the `XWalkView.framework` and `Cordova.framework` and embed them into the app bundle.
 4. For quick demo, replace `ViewController.swift`, `AppDelegate.swift` and `Main.storyboard` with the corresponding files in `crosswalk-ios/AppShell/AppShell`, which has setup a WKWebView instance for you.
@@ -80,3 +121,7 @@ Then add it into the `DeviceDemo` project.
 
 ### Create Your Application
 1. Write your own web applications. You can access the `Device` object in your javascript context.
+
+## Demos
+
+In [Demos/Cordova](https://github.com/crosswalk-project/crosswalk-ios/tree/master/Demos/Cordova), there're two demos to demonstrate the usage of Cordova plugin support. You may try them out to see how it works.
