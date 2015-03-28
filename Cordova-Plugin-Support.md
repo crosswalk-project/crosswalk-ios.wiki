@@ -50,7 +50,7 @@ In this section we'd like to show you a simple demo application with `org.apache
 
   Open Xcode, create an empty workspace named `DeviceDemoWorkspace` in this directory.
 
-  As we need to embed the libraries built by the sub-projects into the demo application, we have to setup the workspace's build location to be relative to the workspace.
+  As we need to embed the sub-projects' libraries into the demo application, we have to setup the workspace's build location to be relative to the workspace.
 
   >In `File` -> `Workspace Settings...`, click `Advanced...` in `Build` tab to open the `Build Location` settings. Select `Custom` -> `Relative to Workspace`, and leave the default value as it is.
 
@@ -61,7 +61,7 @@ In this section we'd like to show you a simple demo application with `org.apache
 
   As Cordova support depend on the Cordova upstream repo which is imported as a submodule, we need to initiate it after clone. 
   ```bash
-  git clone git@github.com:crosswalk-project/crosswalk-ios.git
+  git clone http://github.com/crosswalk-project/crosswalk-ios.git
   cd crosswalk-ios; git submodule update --init --recursive; cd -;
   ```
 
