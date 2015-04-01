@@ -14,7 +14,7 @@ Here you will find developer notes and information related to the Crosswalk for 
 ## For Developers
 * Building Crosswalk for iOS
 * Remote Debugging Tips
-* Sample
+* [[Sample Crosswalk Extensions]]
 * [[Cordova Demos]]
 
 ## For QA
