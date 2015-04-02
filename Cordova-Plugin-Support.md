@@ -46,7 +46,7 @@ In this section we'd like to show you a simple demo application with `org.apache
   cd cordova-device-demo
   ```
 
-2. Crate Workspace
+2. Create Workspace
 
   Open Xcode, create an empty workspace named `DeviceDemoWorkspace` in this directory.
 
