@@ -11,16 +11,16 @@ Here are the highlights of the plugin.xml file and what must be done with each s
 
 <?xml version="1.0" encoding="UTF-8"?>
 <plugin xmlns="http://www.phonegap.com/ns/plugins/1.0"
-           id="**org.apache.cordova.speech.speechrecognition**"
+           id="org.apache.cordova.speech.speechrecognition"
       version="0.1.0">
     <name>SpeechRecognition</name>
     <description>Cordova Speech Recognition Plugin</description>
     <license>Apache</license>
     <keywords>cordova,speech,recognition</keywords>
 
-    <js-module src="www/SpeechRecognition.js" name="SpeechRecognition">**
-        <clobbers target="SpeechRecognition" />**
-    </js-module>**
+    <js-module src="www/SpeechRecognition.js" name="SpeechRecognition">
+        <clobbers target="SpeechRecognition" />
+    </js-module>
 
 
     <platform name="ios">
@@ -48,8 +48,10 @@ Here are the highlights of the plugin.xml file and what must be done with each s
 Each module section like:
     <js-module src="www/SpeechRecognition.js" name="SpeechRecognition">
         <clobbers target="SpeechRecognition" />
-    </js-module>**
+    </js-module>
+
 Turns into this in the module_exports array
+
  {
  "file": "plugins/org.apache.cordova.speech/www/SpeechRecognition.js",
  "id": "org.apache.cordova.speech.SpeechRecognition",
