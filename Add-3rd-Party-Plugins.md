@@ -22,7 +22,7 @@ Here are the highlights of the plugin.xml file and what must be done with each s
         **<clobbers target="SpeechRecognition" />**
     **</js-module>**
 
-...
+
     <platform name="ios">
         <config-file target="config.xml" parent="/*">
             <feature name="SpeechRecognition">
@@ -33,7 +33,7 @@ Here are the highlights of the plugin.xml file and what must be done with each s
 **        <source-file src="src/ios/SpeechRecognition.m" />**
         **<source-file src="src/ios/libiSpeechSDK.a" framework="true" />**
         <header-file src="src/ios/SpeechRecognition.h" />
-...        
+       
         <framework src="AudioToolbox.framework" />
         <framework src="SystemConfiguration.framework" />
         <framework src="Security.framework" />
@@ -84,7 +84,7 @@ Create a directory org.apache.cordova.speech/www and copy the Javascript files f
 **        <source-file src="src/ios/SpeechRecognition.m" />****
         **<source-file src="src/ios/libiSpeechSDK.a" framework="true" />****
         **<header-file src="src/ios/SpeechRecognition.h" />**
-**...        **
+        **
         **<framework src="AudioToolbox.framework" />**
         **<framework src="SystemConfiguration.framework" />**
         **<framework src="Security.framework" />**
