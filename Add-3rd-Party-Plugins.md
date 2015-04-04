@@ -5,7 +5,9 @@
 * Source code to build plugin
 * Javascript in www/plugins directory
 
-## Sample plugin org.apache.cordova.speech.SpeechRecognition
+## Sample plugin
+
+org.apache.cordova.speech.SpeechRecognition
 
 Here are the highlights of the plugin.xml file and what must be done with each section:
 
