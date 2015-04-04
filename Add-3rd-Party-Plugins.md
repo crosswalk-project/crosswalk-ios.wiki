@@ -11,10 +11,8 @@ org.apache.cordova.speech.SpeechRecognition
 
 Here are the highlights of the plugin.xml file and what must be done with each section:
 
-<?xml version="1.0" encoding="UTF-8"?>
-<plugin xmlns="http://www.phonegap.com/ns/plugins/1.0"
-           id="org.apache.cordova.speech.speechrecognition"
-      version="0.1.0">
+    <?xml version="1.0" encoding="UTF-8"?>
+    <plugin xmlns="http://www.phonegap.com/ns/plugins/1.0" id="org.apache.cordova.speech.speechrecognition" version="0.1.0">
     <name>SpeechRecognition</name>
     <description>Cordova Speech Recognition Plugin</description>
     <license>Apache</license>
