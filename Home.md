@@ -16,6 +16,7 @@ Here you will find developer notes and information related to the Crosswalk for 
 * Remote Debugging Tips
 * [[Sample Crosswalk Extensions]]
 * [[Cordova Demos]]
+* [[Add 3rd Party Plugins]]
 
 ## For QA
 * Unit Test
