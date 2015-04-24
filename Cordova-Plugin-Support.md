@@ -9,18 +9,14 @@ Crosswalk for iOS provides the Cordova Plugins support by introducing the Cordov
 We are going to support all the Cordova Plugin API in the comming future, the status of API availability is:
 
 ###  Supported
-* [org.apache.cordova.device](https://github.com/apache/cordova-plugin-device)
-* [org.apache.cordova.file](https://github.com/apache/cordova-plugin-file)
-* [org.apache.cordova.splashscreen](https://github.com/apache/cordova-plugin-splashscreen)
-
-### Under Development
 * [org.apache.cordova.battery-status](https://github.com/apache/cordova-plugin-battery-status)
-* [org.apache.cordova.camera](https://github.com/apache/cordova-plugin-camera)
 * [org.apache.cordova.console](https://github.com/apache/cordova-plugin-console)
 * [org.apache.cordova.contacts](https://github.com/apache/cordova-plugin-contacts)
+* [org.apache.cordova.device](https://github.com/apache/cordova-plugin-device)
 * [org.apache.cordova.device-motion](https://github.com/apache/cordova-plugin-device-motion)
 * [org.apache.cordova.device-orientation](https://github.com/apache/cordova-plugin-device-orientation)
-* [org.apache.cordova.dialogs](https://github.com/apache/cordova-plugin-dialogs)
+* [org.apache.cordova.dialogs](https://github.com/apache/cordova-plugin-dialogs) 
+* [org.apache.cordova.file](https://github.com/apache/cordova-plugin-file)
 * [org.apache.cordova.file-transfer](https://github.com/apache/cordova-plugin-file-transfer)
 * [org.apache.cordova.geolocation](https://github.com/apache/cordova-plugin-geolocation)
 * [org.apache.cordova.globalization](https://github.com/apache/cordova-plugin-globalization)
@@ -29,7 +25,11 @@ We are going to support all the Cordova Plugin API in the comming future, the st
 * [org.apache.cordova.media-capture](https://github.com/apache/cordova-plugin-media-capture)
 * [org.apache.cordova.network-information](https://github.com/apache/cordova-plugin-network-information)
 * [org.apache.cordova.vibration](https://github.com/apache/cordova-plugin-vibration)
+* [org.apache.cordova.splashscreen](https://github.com/apache/cordova-plugin-splashscreen)
 * [org.apache.cordova.statusbar](https://github.com/apache/cordova-plugin-statusbar)
+
+### Under Development
+* [org.apache.cordova.camera](https://github.com/apache/cordova-plugin-camera)
 
 It is warmly welcomed that you can contribute together with us to enable more Cordova Plugins for Crosswalk.
 
