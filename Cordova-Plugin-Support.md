@@ -37,66 +37,46 @@ It is warmly welcomed that you can contribute together with us to enable more Co
 
 In this section we'd like to show you a simple demo application with `org.apache.cordova.device` embedded to demonstrate the processes to create an application with Cordova Plugin support.
 
-### Setup Workspace
+### Setup The Working Directory
 
-#### Create Workspace
-1. Make a directory called `cordova-device-demo` as the working directory for the demo apps.
+1. Create a working directory called `cordoba-device-demo` in a suitable place:
   ```bash
   mkdir cordova-device-demo
-  cd cordova-device-demo
+  cd cordoba-device-demo
   ```
 
-2. Create Workspace
-
-  Open Xcode, create an empty workspace named `DeviceDemoWorkspace` in this directory.
-
-  As we need to embed the sub-projects' libraries into the demo application, we have to setup the workspace's build location to be relative to the workspace.
-
-  >In `File` -> `Workspace Settings...`, click `Advanced...` in `Build` tab to open the `Build Location` settings. Select `Custom` -> `Relative to Workspace`, and leave the default value as it is.
-
-  >Now the Products directory path should be: `path/to/cordova-device-demo/Build/Products`.
-
-#### Initiate crosswalk-ios
-1. Clone & Initialisation
-
-  As Cordova support depend on the Cordova upstream repo which is imported as a submodule, we need to initiate it after clone. 
+2. Clone the `crosswalk-ios` project with command:
   ```bash
-  git clone http://github.com/crosswalk-project/crosswalk-ios.git
-  cd crosswalk-ios; git submodule update --init --recursive; cd -;
+  git clone https://github.com/crosswalk-project/crosswalk-ios.git
   ```
 
-#### Import Depending Projects
-1. Add `XWalkView` and `Cordova` project into the workspace
-  >In `File` -> `Add Files to "DeviceDemoWorkspace"...`, choose:
-
-  >`crosswalk-ios/XWalkView/XWalkView.xcodeproj`
-
-  >`crosswalk-ios/Cordova/Cordova.xcodeproj`
-
-  > to add those two projects into the workspace.
-
-2. Build `Cordova` on `iOS Device` to test if the configuration works.
+3. Initialize the `crosswalk-ios` submodules with commands:
+  ```bash
+  cd crosswalk-ios
+  git submodule update --init --recursive
+  cd -
+  ```
 
 ### Setup DeviceDemo Project
 
 #### Create DeviceDemo Project
 We need to create an application project to host the Cordova plugin and the web resources.
 
-1. Create `DeviceDemo` Project in `DeviceDemoWorkspace`
-  >In `File` -> `New` -> `Project...`, create a single view application with Swift language, and put it in `cordova-device-demo` directory.
+1. Create `DeviceDemo` Project in directory `cordoba-device-demo`
+  >In `File` -> `New` -> `Project...`, create a single view application with Swift language.
 
-  >For quick demo, you may replace the auto generated `ViewController.swift` and `AppDelegate.swift` codes in project with the corresponding source files in `crosswalk-ios/AppShell/AppShell`, which has setup a WKWebView instance and everything you need.
-  ```bash
-  cd DeviceDemo/DeviceDemo
-  cp ../../crosswalk-ios/AppShell/AppShell/*.swift .
-  cd -;
-  ```
+  >For quick demo, you may replace the auto-generated `ViewController.swift` with `crosswalk-ios/AppShell/AppShell/CordovaViewController.swift`, which has setup a WKWebView instance for you already.
+
+    > Just remove the auto-generated `ViewController.swift` file, and add `crosswalk-ios/AppShell/AppShell/CordovaViewController.swift` into the `DeviceDemo` project.
 
 2. Embed `XWalkView.framework` and `Cordova.framework` into the `DeviceDemo`
 
-  To enable the extended XWalkView and Cordova plugin support, we need to link the application with those two libraries and embed them into the application bundle.
+  To enable the extended XWalkView and Cordova plugin support, we need to link the application with those two libraries and embed Cordova.framework into the application bundle.
 
-  >Drag `XWalkView.framework` and `Cordova.framework` into the `General` -> `Embedded Binaries` section in the Project Setting Panel of `DeviceDemo`, which will be added into the `Linked Frameworks and Libraries` automatically.
+  > In `File` -> `Add Files to "DeviceDemo"...`, choose the `XWalkView.xcodeproj` from `crosswalk-ios/XWalkView/XWalkView.xcodeproj`, and `Cordova.framework` from `crosswalk-ios/Cordova/Cordova.xcodeproj`;
+
+  > Select `DeviceDemo` target in `DeviceDemo` project, in `General` -> `Linked Frameworks and Libraries`, add `XWalkView.framework`.
+  >Drag `Cordova.framework` into the `General` -> `Embedded Binaries` section in the Project Setting Panel of `DeviceDemo`, which will be added into the `Linked Frameworks and Libraries` automatically.
 
 3. Try to build the `DeviceDemo` application target, to see if it works fine.
 
