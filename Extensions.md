@@ -1,5 +1,5 @@
 ## Concept
-The Extension is a way to extend the ability of the Crosswalk runtime. By creating an extension, you can introduce new objects or functions to the Javascript world, and implement those functionalities based on the native codes, written in either Objective-C or Swift. An Crosswalk Extension consist of:
+The Extension is a way to extend the ability of the Crosswalk runtime. By creating an extension, you can introduce new objects or functions to the Javascript world, and implement those functionalities based on the native codes, written in either Objective-C or Swift. A Crosswalk Extension consist of:
 
 * Native source codes (in Objective-C or Swift):
   * An extension class derived from XWalkExtension.
